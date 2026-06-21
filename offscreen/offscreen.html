@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Text Extractor — OCR worker (offscreen)</title>
+</head>
+<body>
+  <!-- This page is never shown to the user — Chrome keeps offscreen documents
+       hidden. It only exists to host a DOM (for <canvas> preprocessing) and
+       a place for Tesseract.js to spawn its Web Worker, neither of which a
+       Manifest V3 service worker can do. -->
+
+  <!-- Classic script: sets the global `Tesseract` (and `Tesseract.OEM`/`PSM`)
+       that ocr/ocr-engine.js reads. Loaded before the module below. -->
+  <script src="../libs/tesseract/tesseract.min.js"></script>
+  <script type="module" src="offscreen.js"></script>
+</body>
+</html>

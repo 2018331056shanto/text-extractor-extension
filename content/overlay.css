@@ -1,0 +1,283 @@
+/* content/overlay.css
+ *
+ * Visual identity: a precision "scanning instrument" rather than a generic
+ * modal. Ink-graphite surfaces, a single mint-cyan accent for the act of
+ * selecting, amber reserved exclusively for "live/recording" states (video
+ * tracking), and the extracted text rendered in a monospace face to read as
+ * literal, copied data rather than UI chrome. The one signature flourish is
+ * the scan-line sweep across a locked selection box while OCR runs.
+ */
+
+.tx-overlay,
+.tx-result-panel {
+  --tx-ink: #11151b;
+  --tx-surface: #1a1f27;
+  --tx-surface-2: #232a35;
+  --tx-border: #323b48;
+  --tx-text: #e9edf3;
+  --tx-text-dim: #8d97a6;
+  --tx-accent: #5eead4;
+  --tx-accent-strong: #2dd4bf;
+  --tx-live: #f5b95c;
+  --tx-danger: #f87171;
+  --tx-font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --tx-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  all: initial;
+  font-family: var(--tx-font-ui);
+  box-sizing: border-box;
+}
+.tx-overlay *, .tx-result-panel * { box-sizing: border-box; }
+
+/* ---------------------------------------------------------------- overlay */
+
+.tx-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  cursor: crosshair;
+  background: rgba(10, 13, 18, 0.18);
+}
+
+.tx-hint {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--tx-ink);
+  color: var(--tx-text);
+  font-size: 12.5px;
+  line-height: 1.4;
+  padding: 8px 16px;
+  border-radius: 100px;
+  border: 1px solid var(--tx-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.tx-close-btn {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--tx-border);
+  background: var(--tx-ink);
+  color: var(--tx-text);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tx-close-btn:hover { background: var(--tx-surface-2); }
+
+.tx-selection-box {
+  position: fixed;
+  border: 1.5px solid var(--tx-accent);
+  background: rgba(94, 234, 212, 0.06);
+  box-shadow: 0 0 0 9999px rgba(8, 11, 15, 0.52);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Scan-line sweep — only while a box is locked and OCR is running */
+.tx-overlay.tx-locked .tx-selection-box::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 28%;
+  background: linear-gradient(
+    to bottom,
+    rgba(94, 234, 212, 0) 0%,
+    rgba(94, 234, 212, 0.55) 50%,
+    rgba(94, 234, 212, 0) 100%
+  );
+  animation: tx-scan 1.4s ease-in-out infinite;
+}
+@keyframes tx-scan {
+  0% { top: -28%; }
+  100% { top: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tx-overlay.tx-locked .tx-selection-box::after { animation: none; display: none; }
+}
+
+.tx-loading-badge {
+  position: absolute;
+  bottom: -30px;
+  left: 0;
+  background: var(--tx-ink);
+  color: var(--tx-text-dim);
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--tx-border);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------- result panel */
+
+.tx-result-panel {
+  position: fixed;
+  z-index: 2147483647;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  background: var(--tx-surface);
+  border: 1px solid var(--tx-border);
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  color: var(--tx-text);
+  overflow: hidden;
+  animation: tx-pop 120ms ease-out;
+}
+@keyframes tx-pop {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tx-result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--tx-border);
+  background: var(--tx-surface-2);
+}
+.tx-result-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--tx-text-dim);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tx-result-title .tx-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--tx-accent);
+  display: inline-block;
+}
+.tx-result-title.tx-live .tx-dot {
+  background: var(--tx-live);
+  animation: tx-pulse 1s ease-in-out infinite;
+}
+@keyframes tx-pulse {
+  0%, 100% { opacity: 1; } 50% { opacity: 0.35; }
+}
+.tx-result-close {
+  background: none;
+  border: none;
+  color: var(--tx-text-dim);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 2px 6px;
+}
+.tx-result-close:hover { color: var(--tx-text); }
+
+.tx-result-body {
+  padding: 12px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.tx-result-text {
+  font-family: var(--tx-font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+.tx-result-empty {
+  font-size: 12.5px;
+  color: var(--tx-text-dim);
+  font-style: italic;
+}
+.tx-result-meta {
+  font-size: 10.5px;
+  color: var(--tx-text-dim);
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.tx-result-footer {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--tx-border);
+}
+
+.tx-btn {
+  flex: 1;
+  font-family: var(--tx-font-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--tx-border);
+  background: var(--tx-surface-2);
+  color: var(--tx-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.tx-btn:hover { background: #2b3340; }
+.tx-btn:active { transform: translateY(1px); }
+.tx-btn-primary {
+  background: var(--tx-accent);
+  border-color: var(--tx-accent-strong);
+  color: #08221d;
+}
+.tx-btn-primary:hover { background: var(--tx-accent-strong); }
+.tx-btn-live {
+  background: var(--tx-live);
+  border-color: #cf9a45;
+  color: #2b1c03;
+}
+.tx-btn[disabled] { opacity: 0.5; cursor: default; }
+
+.tx-spinner {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-top-color: currentColor;
+  animation: tx-spin 0.7s linear infinite;
+  display: inline-block;
+}
+@keyframes tx-spin { to { transform: rotate(360deg); } }
+
+.tx-toast {
+  position: fixed;
+  z-index: 2147483647;
+  background: var(--tx-ink);
+  color: var(--tx-text);
+  font-family: var(--tx-font-ui);
+  font-size: 12px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--tx-border);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease, transform 150ms ease;
+  transform: translateY(4px);
+}
+.tx-toast.tx-show { opacity: 1; transform: translateY(0); }
+
+/* Bounding-box overlay drawn over the original selection while results show */
+.tx-bbox {
+  position: fixed;
+  border: 1px solid rgba(94, 234, 212, 0.85);
+  background: rgba(94, 234, 212, 0.08);
+  pointer-events: none;
+  z-index: 2147483645;
+  border-radius: 2px;
+}

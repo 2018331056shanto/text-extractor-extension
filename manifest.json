@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Text Extractor — OCR for Images & Video",
+  "version": "1.0.0",
+  "description": "Drag-select any region of a webpage — photos, video frames, canvases, PDFs in the browser — and pull out the text with on-device OCR. Nothing ever leaves your machine.",
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage",
+    "offscreen"
+  ],
+
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Text Extractor — select an area to OCR",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "32": "assets/icon32.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+
+  "minimum_chrome_version": "116"
+}

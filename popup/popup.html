@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Text Extractor</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="tx-popup">
+    <header class="tx-popup-header">
+      <div class="tx-logo" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M7 9.5h10M7 13h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>Text Extractor</h1>
+    </header>
+
+    <p class="tx-popup-sub">Select any area of a page — photos, video, canvas — and pull out the text.</p>
+
+    <button id="start-btn" class="tx-popup-cta">
+      <span>Start Selection</span>
+      <kbd>drag to select</kbd>
+    </button>
+    <p id="error-msg" class="tx-popup-error" hidden></p>
+
+    <div class="tx-popup-field">
+      <label for="lang-select">Language</label>
+      <select id="lang-select">
+        <option value="eng">English</option>
+        <option value="ben">বাংলা · Bangla</option>
+        <option value="hin">हिन्दी · Hindi</option>
+        <option value="chi_sim">简体中文 · Chinese (Simplified)</option>
+      </select>
+    </div>
+
+    <div class="tx-popup-field tx-popup-static">
+      <span class="tx-popup-static-label">OCR engine</span>
+      <span class="tx-popup-static-value">On-device · Tesseract.js (offline)</span>
+    </div>
+
+    <footer class="tx-popup-footer">
+      No image data ever leaves your machine.
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

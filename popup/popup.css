@@ -1,0 +1,131 @@
+/* popup/popup.css */
+
+:root {
+  --ink: #11151b;
+  --surface: #171c24;
+  --surface-2: #1f2530;
+  --border: #2c3440;
+  --text: #e9edf3;
+  --text-dim: #8d97a6;
+  --accent: #5eead4;
+  --accent-strong: #2dd4bf;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--ink);
+  color: var(--text);
+}
+
+.tx-popup {
+  width: 300px;
+  padding: 16px;
+}
+
+.tx-popup-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.tx-logo {
+  color: var(--accent);
+  display: flex;
+}
+.tx-popup-header h1 {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+.tx-popup-sub {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-dim);
+  margin: 6px 0 16px;
+}
+
+.tx-popup-cta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--accent);
+  color: #08221d;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tx-popup-cta:hover { background: var(--accent-strong); }
+.tx-popup-cta:active { transform: translateY(1px); }
+.tx-popup-cta kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(8, 34, 29, 0.18);
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.tx-popup-error {
+  color: #f87171;
+  font-size: 11.5px;
+  margin: 8px 2px 0;
+}
+
+.tx-popup-field {
+  margin-top: 14px;
+}
+.tx-popup-field label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+.tx-popup-field select {
+  width: 100%;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-family: inherit;
+}
+
+.tx-popup-static {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 9px 10px;
+}
+.tx-popup-static-label {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.tx-popup-static-value {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.tx-popup-footer {
+  margin-top: 16px;
+  font-size: 10.5px;
+  color: var(--text-dim);
+  text-align: center;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
